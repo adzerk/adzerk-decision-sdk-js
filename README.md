@@ -204,3 +204,26 @@ npm install
 npm run build
 npm run test
 ```
+
+### Releasing
+
+Publishing a GitHub release runs the [Publish NPM Package](./.github/workflows/publish.yml) workflow. The workflow doesn't publish to npm directly. It runs `npm stage publish`, which uploads the version to npm as a *staged* package that isn't public yet. It authenticates with npm [Trusted Publishing](https://docs.npmjs.com/trusted-publishers) (OIDC), so it doesn't use an npm token.
+
+To release a version:
+
+1. Set `version` in `package.json` (for example, `1.0.0-beta.31`) and merge it to `master`.
+2. Create a GitHub release with a tag that matches the version (for example, `v1.0.0-beta.31`).
+3. After the workflow passes, find the staged version and approve it. Approval asks for your npm 2FA code:
+
+   ```bash
+   npm stage list @adzerk/decision-sdk
+   npm stage approve <stage-id>
+   ```
+
+   To check the package before you approve it, use `npm stage download <stage-id>`. To discard it, use `npm stage reject <stage-id>`.
+
+Notes:
+
+- You need write access to `@adzerk/decision-sdk` on npm, and 2FA on your npm account.
+- The trusted publisher for this repository on npm must allow staged publishing (`--allow-stage-publish`). If you rename the workflow file, update the trusted publisher too.
+- The workflow stages every version with the `latest` tag. A staged version's tag can't be changed; to change it, reject the staged version and run the workflow again.

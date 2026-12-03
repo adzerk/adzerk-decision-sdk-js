@@ -28,5 +28,10 @@ jobs:
     - name: Build SDK
       run: npm run build
 
-    - name: Publish to NPM
-      run: npm publish --provenance --access public --tag latest
+    # Stage the release instead of publishing it. A maintainer must approve the
+    # staged version with 2FA (npm stage approve <stage-id>) before it is public.
+    # npm authenticates with Trusted Publishing (OIDC), so no npm token is
+    # needed. npm requires an explicit tag for prerelease versions
+    # (1.0.0-beta.N); "latest" keeps the newest beta as "latest".
+    - name: Stage on NPM (Trusted Publishing / OIDC)
+      run: npm stage publish --provenance --access public --tag latest
