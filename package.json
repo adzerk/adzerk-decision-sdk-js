@@ -1,6 +1,6 @@
 {
   "name": "@adzerk/decision-sdk",
-  "version": "1.0.0-beta.33",
+  "version": "1.0.0-beta.34",
   "description": "SDK for interacting with Adzerk's Decision API",
   "main": "lib/index.js",
   "clientSideApp": "dist/adzerk-decision-sdk.js",
@@ -52,10 +52,11 @@
     "nodemon": {
       "minimatch": "^11.0.10"
     },
-    "babel-plugin-istanbul": {
-      "test-exclude": "^8.0.0"
-    },
-    "glob": "^14.0.6"
+    "glob": "^14.0.6",
+    "test-exclude": {
+      ".": "^8.0.0",
+      "minimatch": "^11.0.12"
+    }
   },
   "lint-staged": {
     "*.{js,ts,css,md}": [
